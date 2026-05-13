@@ -1,0 +1,430 @@
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: "Consolas", "Roboto", monospace;
+    }
+
+    body,
+    h1,
+    h2,
+    h3,
+    p,
+    label,
+    span,
+    button,
+    textarea,
+    input {
+      font-family: "Consolas", "Roboto", monospace;
+    }
+
+    body{
+      background:#0f172a;
+      color:#e2e8f0;
+      min-height:100vh;
+      padding:40px;
+      background-image:
+        radial-gradient(circle at top left, rgba(59,130,246,0.15), transparent 300px),
+        radial-gradient(circle at bottom right, rgba(77, 24, 151, 0.15), transparent 300px);
+    }
+
+    .container{
+      max-width:1400px;
+      margin:auto;
+    }
+
+    .header{
+      margin-bottom:30px;
+    }
+
+    .header h1{
+      font-size:38px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#ffffff;
+      letter-spacing:1px;
+    }
+
+    .header p{
+      color:#94a3b8;
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    .panel-wrapper{
+      display:flex;
+      gap:24px;
+      flex-wrap:wrap;
+      align-items:stretch;
+    }
+
+    .card{
+      flex:1;
+      min-width:340px;
+      background:rgba(15,23,42,0.8);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:24px;
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .card-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .card-title h3{
+      font-size:20px;
+      font-weight:600;
+      color:#f8fafc;
+    }
+
+    .badge{
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(59,130,246,0.15);
+      border:1px solid rgba(59,130,246,0.3);
+      color:#93c5fd;
+      font-size:12px;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+
+    .upload-badge{
+      cursor:pointer;
+      font-family:inherit;
+      transition:0.2s ease;
+    }
+
+    .upload-badge:hover{
+      background:rgba(59,130,246,0.3);
+      color:#bfdbfe;
+    }
+
+    textarea{
+      width:100%;
+      min-height:320px;
+      resize:vertical;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      padding:18px;
+      background:#020617;
+      color:#e2e8f0;
+      font-size:14px;
+      line-height:1.7;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:0.3s ease;
+    }
+
+    textarea:focus{
+      border-color:#1351b6;
+      box-shadow:0 0 0 4px rgba(59,130,246,0.15);
+    }
+
+    textarea::placeholder{
+      color:#64748b;
+    }
+
+    .button-group{
+      display:flex;
+      gap:14px;
+      margin-top:18px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:14px 22px;
+      border-radius:14px;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:.4px;
+      transition:0.3s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#233a8e,#104eb2);
+      color:white;
+      box-shadow:0 8px 20px rgba(37,99,235,0.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 25px rgba(37,99,235,0.45);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.06);
+      color:#e2e8f0;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.12);
+      transform:translateY(-2px);
+    }
+
+    .toggle-input{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0, 0, 0, 0);
+      border:0;
+    }
+
+    .toggle-label{
+      cursor:pointer;
+      user-select:none;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top:0;
+      color:#e2e8f0;
+    }
+
+    .toggle-switch{
+      position:relative;
+      width:48px;
+      height:28px;
+      border-radius:999px;
+      background:rgba(148,163,184,0.3);
+      border:1px solid rgba(148,163,184,0.45);
+      transition:all 0.25s ease;
+      flex:0 0 auto;
+    }
+
+    .toggle-switch::before{
+      content:"";
+      position:absolute;
+      top:3px;
+      left:3px;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#f8fafc;
+      box-shadow:0 3px 10px rgba(0,0,0,0.25);
+      transition:transform 0.25s ease;
+    }
+
+    .toggle-state{
+      min-width:30px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      color:#94a3b8;
+    }
+
+    .toggle-state::before{
+      content:"OFF";
+    }
+
+    .toggle-caption{
+      color:#e2e8f0;
+    }
+
+    .toggle-input:checked + .toggle-label .toggle-switch{
+      background:linear-gradient(135deg,#233a8e,#104eb2);
+      border-color:rgba(96,165,250,0.7);
+    }
+
+    .toggle-input:checked + .toggle-label .toggle-switch::before{
+      transform:translateX(20px);
+    }
+
+    .toggle-input:checked + .toggle-label .toggle-state{
+      color:#60a5fa;
+    }
+
+    .toggle-input:checked + .toggle-label .toggle-state::before{
+      content:"ON";
+    }
+
+    .toggle-input:focus-visible + .toggle-label .toggle-switch{
+      outline:2px solid #60a5fa;
+      outline-offset:2px;
+    }
+
+    .checkbox-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .input-actions-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .input-actions-row .checkbox-row{
+      margin-top:0;
+    }
+
+    .input-actions-row .button-group{
+      margin-top:0;
+    }
+
+    .textarea-container{
+      display:none;
+    }
+
+    .textarea-container.visible{
+      display:block;
+    }
+
+    .preview-section{
+      margin-top:32px;
+    }
+
+    .preview-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+
+    .preview-header h2{
+      font-size:24px;
+      color:#ffffff;
+    }
+
+    .status{
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(34,197,94,0.15);
+      border:1px solid rgba(34,197,94,0.25);
+      color:#86efac;
+      font-size:13px;
+    }
+
+    .preview-frame{
+      width:100%;
+      min-height:550px;
+      border:none;
+      border-radius:24px;
+      overflow:hidden;
+      background:#ffffff;
+      box-shadow:
+        0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .footer{
+      margin-top:30px;
+      text-align:center;
+      color:#64748b;
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    @media(max-width:768px){
+
+      body{
+        padding:20px;
+      }
+
+      .header h1{
+        font-size:30px;
+      }
+
+      textarea{
+        min-height:250px;
+      }
+
+      .preview-frame{
+        min-height:400px;
+      }
+    }
+
+    /* ── J2H Preview Dialog ── */
+    .j2h-dialog-overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.65);
+      backdrop-filter:blur(4px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+    }
+
+    .j2h-dialog-box{
+      width:80vw;
+      height:95vh;
+      background:#0f172a;
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      box-shadow:0 24px 60px rgba(0,0,0,0.6);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+
+    .j2h-dialog-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      flex-shrink:0;
+    }
+
+    .j2h-dialog-title{
+      font-size:17px;
+      font-weight:600;
+      color:#f8fafc;
+      letter-spacing:.4px;
+    }
+
+    .j2h-dialog-close{
+      background:rgba(239,68,68,0.15);
+      border:1px solid rgba(239,68,68,0.3);
+      color:#fca5a5;
+      border-radius:8px;
+      width:32px;
+      height:32px;
+      font-size:20px;
+      line-height:1;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:0.2s ease;
+    }
+
+    .j2h-dialog-close:hover{
+      background:rgba(239,68,68,0.35);
+      color:#fff;
+    }
+
+    .j2h-dialog-body{
+      flex:1;
+      overflow:hidden;
+      background:#ffffff;
+    }
+
+    @media(max-width:768px){
+      .j2h-dialog-box{
+        width:96vw;
+        height:90vh;
+        border-radius:14px;
+      }
+    }
+  

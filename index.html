@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/x-icon" href="/favicon.png">
+  <title>JSON to HTML Converter</title>
+<link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>JSON to HTML Studio</h1>
+      <p>
+        inupt your Form.io Json to convert it to html.
+      </p>
+    </div>
+
+    <div class="panel-wrapper">
+
+      <!-- JSON INPUT -->
+      <div class="card">
+
+        <div class="card-title">
+          <h3>JSON Input</h3>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <p id="jsonFileName">Upload your JSON</p>
+            <button class="badge upload-badge" onclick="document.getElementById('jsonFile').click()">Upload</button>
+            <input type="file" id="jsonFile" accept=".json" hidden>
+          </div>
+        </div>
+        <textarea
+          id="jsonInput"
+          placeholder='Paste your JSON here...'
+        ></textarea>
+
+        <div class="input-actions-row">
+          <div class="checkbox-row">
+            <input type="checkbox" id="showHTML" name="showHTML" class="toggle-input">
+            <label for="showHTML" class="toggle-label">
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-state" aria-hidden="true"></span>
+              <span class="toggle-caption">Show HTML Output</span>
+            </label>
+          </div>
+          <div class="button-group">
+            <button class="btn btn-primary" onclick="convert()">
+              Submit & Preview
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Output section (same place, toggled by checkbox) -->
+      <div class="card">
+
+        <div id="populatingSection" class="textarea-container visible">
+          <div class="card-title">
+            <h3>Data to Populate</h3>
+            <span class="badge">Editor</span>
+          </div>
+
+          <textarea
+            id="populatingDataInput"
+            placeholder='Paste you Mapping data here...'
+          ></textarea>
+          <div class="button-group">
+              <button id="populateData" class="btn btn-secondary">
+                  Populate Data
+              </button>
+          </div>
+        </div>
+
+        <div id="htmlSection" class="textarea-container">
+          <div class="card-title">
+            <h3>HTML Output</h3>
+            <span class="badge">Editor</span>
+          </div>
+
+          <textarea
+            id="htmloutput"
+            placeholder='Generated HTML will appear here...'
+          ></textarea>
+        </div>
+
+      </div>
+
+    </div>
+    
+
+    <!-- PREVIEW -->
+    <div class="preview-section" style="display:none">
+
+      <div class="preview-header">
+        <h2>Live Preview</h2>
+      </div>
+
+      <iframe
+        id="htmlPreviewFrame"
+        class="preview-frame"
+        title="Sample Form Preview"
+      ></iframe>
+
+    </div>
+
+    <div class="footer">
+      rohithsomella@gmail.com
+    </div>
+
+  </div>
+
+<!-- J2H Preview Dialog -->
+<div id="J2H_PreviewDialog" class="j2h-dialog-overlay" style="display:none" onclick="handleJ2HOverlayClick(event)">
+  <div class="j2h-dialog-box">
+    <div class="j2h-dialog-header">
+      <span class="j2h-dialog-title">Form Preview</span>
+      <button class="j2h-dialog-close" onclick="closeJ2HPreviewDialog()" title="Close">&times;</button>
+    </div>
+    <div class="j2h-dialog-body">
+      <iframe
+        id="j2hPreviewFrame"
+        src=""
+        style="width:100%;height:100%;border:none;"
+        title="Form Preview"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<script src="js/Converter.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
